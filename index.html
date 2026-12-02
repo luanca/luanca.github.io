@@ -1,47 +1,68 @@
 <!DOCTYPE html>
 <!-- Criado por Luan Carvalho -->
-<html>
+<html lang="pt-BR">
 
 <head>
-  <meta http-equiv="cache-control" content="no-cache" />
-  <meta name="viewport" content="initial-scale=1.0, width=device-width, minimum-scale=1.0, user-scalable=yes" />
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#10130f" />
+  <meta name="description" id="metaDescription" content="Links, projetos e portfólios de Luan Carvalho." />
   <title>Meu Hub</title>
-  <style>@import url('https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+Symbols+2&family=Noto+Sans:ital,wdth,wght@0,62.5..100,100..900;1,62.5..100,100..900&family=Pacifico&display=swap');</style>
-  <link rel="stylesheet" type="text/css" href="style/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style/style.css" />
 </head>
 
 <body>
-  <div class="d1">
-    <div class="topo">
-      <div class="tpClEsq">
-        <img id="fotoPerfil" class="fotoPerfil" />
-      </div><div class="tpClDir">
-        <h1 id="nomeCurto"></h1>
-        <!--<span id="nome"></span>-->
-        <span id="idade"></span><br />
-        <span id="resideEm"></span>
+  <main class="page-shell">
+    <header class="profile-card" aria-labelledby="profileName">
+      <div class="profile-copy">
+        <p class="eyebrow" id="siteLabel">MEU HUB</p>
+        <h1 id="profileName">Carregando perfil...</h1>
+        <p class="profile-headline" id="profileHeadline" hidden></p>
+        <p class="profile-bio" id="profileBio" hidden></p>
+        <div class="profile-meta" id="profileMeta"></div>
       </div>
+      <div class="profile-photo-wrap" id="profilePhotoWrap">
+        <img class="profile-photo" id="profilePhoto" alt="" />
+        <span class="photo-decoration" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">ENCONTRE-ME</p>
+        <h2>Explore meus espaços</h2>
+      </div>
+      <span class="section-heading-mark" aria-hidden="true">↘</span>
     </div>
-    <div class="listaLinks" id="links"></div>
-    <div class="final">
-      <span class="logoHub">Meu Hub</span>   &copy; Meu Hub. Desenvolvido por Luan Carvalho. <i>Algumas marcas, ou logos, exibida nesta página são de propriedade intelectual de terceiros.</i>
-    </div>
-  </div>
+
+    <div class="links-sections" id="linksSections"></div>
+    <p class="load-error" id="loadError" role="alert" hidden></p>
+
+    <footer class="site-footer">
+      <p class="footer-brand" id="footerBrand"></p>
+      <p class="footer-copy" id="footerCopyright"></p>
+      <p class="footer-disclaimer" id="footerDisclaimer"></p>
+    </footer>
+  </main>
+
   <script src="js/inteligencia.js"></script>
   <!-- Default Statcounter code for Meu site https://luanca.github.io/ -->
-<script type="text/javascript">
-  var sc_project=13062684; 
-  var sc_invisible=1; 
-  var sc_security="7bfbbf90"; 
+  <script type="text/javascript">
+    var sc_project = 13062684;
+    var sc_invisible = 1;
+    var sc_security = "7bfbbf90";
   </script>
-  <script type="text/javascript"
-  src="https://www.statcounter.com/counter/counter.js" async></script>
-  <noscript><div class="statcounter"><a title="Web Analytics Made Easy -
-  Statcounter" href="https://statcounter.com/" target="_blank"><img
-  class="statcounter" src="https://c.statcounter.com/13062684/0/7bfbbf90/1/"
-  alt="Web Analytics Made Easy - Statcounter"
-  referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+  <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+  <noscript>
+    <div class="statcounter">
+      <a title="Web Analytics Made Easy - Statcounter" href="https://statcounter.com/" target="_blank">
+        <img class="statcounter" src="https://c.statcounter.com/13062684/0/7bfbbf90/1/" alt="Web Analytics Made Easy - Statcounter" referrerpolicy="no-referrer-when-downgrade" />
+      </a>
+    </div>
+  </noscript>
   <!-- End of Statcounter Code -->
 </body>
 

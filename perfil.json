@@ -1,123 +1,157 @@
 {
-  "Nome": "Luan de Carvalho Santos",
-  "NomeCurto": "Luan Carvalho",
-  "DataNascimento": {
-    "dia": 10,
-    "mes": 5,
-    "ano": 1999
+  "site": {
+    "title": "Luan Carvalho | Meu Hub",
+    "label": "MEU HUB",
+    "description": "Projetos, redes sociais e portfólios de Luan Carvalho.",
+    "language": "pt-BR",
+    "theme": {
+      "background": "#10130f",
+      "surface": "#181c17",
+      "accent": "#c3f27a"
+    }
   },
-  "FotoPerfil": "img/imgPerfil3.jpg",
-  "ResideEm": "Santa Catarina, Brasil",
-  "Links": [
+  "profile": {
+    "name": "Luan de Carvalho Santos",
+    "displayName": "Luan Carvalho",
+    "headline": "Desenvolvedor e criador de projetos digitais",
+    "bio": "Reúno aqui meus projetos, redes sociais e portfólios. Escolha um espaço para conhecer meu trabalho.",
+    "photo": "img/imgPerfil3.jpg",
+    "photoAlt": "Retrato de Luan Carvalho",
+    "location": "Santa Catarina, Brasil",
+    "birthDate": "1999-05-10",
+    "showAge": true
+  },
+  "sections": [
     {
-      "Categoria": "Mídias sociais e comunidades",
-      "Links": [
+      "title": "Redes sociais e comunidades",
+      "description": "Conecte-se comigo e acompanhe novidades.",
+      "links": [
         {
-          "Nome": "LinkedIn",
-          "Url": "https://www.linkedin.com/in/luancarvalhos",
-          "Icone": "Icones/LogoLinkedIn.svg"
+          "name": "LinkedIn",
+          "url": "https://www.linkedin.com/in/luancarvalhos",
+          "icon": "Icones/LogoLinkedIn.svg",
+          "iconCharacter": "\uE00C",
+          "description": "/luancarvalhos"
         }
       ]
     },
     {
-      "Categoria":"Repositórios de Projetos Públicos",
-      "Links":[
+      "title": "Projetos e desenvolvimento",
+      "description": "Código, ferramentas e projetos públicos.",
+      "links": [
         {
-          "Nome": "GitHub",
-          "Icone": "Icones/LogoGitHub.svg",
-          "Url": "https://github.com/luanca"
+          "name": "GitHub",
+          "url": "https://github.com/luanca",
+          "icon": "Icones/LogoGitHub.svg",
+          "description": "Repositórios de código",
+          "iconCharacter": "\uE00D"
         },
         {
-          "Nome": "PyPI",
-          "Icone": "Icones/LogoPyPi.svg",
-          "Url": "https://pypi.org/user/luanc/"
+          "name": "PyPI",
+          "url": "https://pypi.org/user/luanc/",
+          "icon": "Icones/LogoPyPi.svg",
+          "description": "Pacotes Python",
+          "iconCharacter": "\uE00E"
         }
       ]
     },
     {
-      "Categoria": "Portifólios de Fotos e Criativos",
-      "Links": [
+      "title": "Portfólios de fotos e criativos",
+      "description": "Fotografia e conteúdo para diferentes plataformas.",
+      "links": [
         {
-          "Nome": "500px",
-          "Url": "https://500px.com/p/luanc",
-          "Icone": "Icones/Logo500Px.svg"
+          "name": "500px",
+          "url": "https://500px.com/p/luanc",
+          "icon": "Icones/Logo500Px.svg",
+          "iconCharacter": "\uE00F"
         },
         {
-          "Nome": "Shutterstock",
-          "Url": "https://www.shutterstock.com/g/luanc",
-          "Icone": "Icones/LogoShutterstock.svg"
+          "name": "Shutterstock",
+          "url": "https://www.shutterstock.com/g/luanc",
+          "icon": "Icones/LogoShutterstock.svg",
+          "iconCharacter": "\uE010"
         },
         {
-          "Nome": "Pond5",
-          "Url": "https://www.pond5.com/pt/artist/luancjw",
-          "Icone": "Icones/LogoPond5.svg"
+          "name": "Pond5",
+          "url": "https://www.pond5.com/pt/artist/luancjw",
+          "icon": "Icones/LogoPond5.svg",
+          "iconCharacter": "\uE011"
         },
         {
-          "Icone": "Icones/LogoBigstock.svg",
-          "Nome" : "Bigstock",
-          "Url" : "https://www.bigstockphoto.com/pt/profile/Luan%20Carvalho/"
+          "name": "Bigstock",
+          "url": "https://www.bigstockphoto.com/pt/profile/Luan%20Carvalho/",
+          "icon": "Icones/LogoBigstock.svg",
+          "iconCharacter": "\uE012"
         },
         {
-          "Icone": "Icones/LogoAdobeStock.svg",
-          "Nome": "Adobe Stock",
-          "Url": "https://stock.adobe.com/br/contributor/208788734/Luan%20Carvalho"
+          "name": "Adobe Stock",
+          "url": "https://stock.adobe.com/br/contributor/208788734/Luan%20Carvalho",
+          "icon": "Icones/LogoAdobeStock.svg",
+          "iconCharacter": "\uE013"
         },
         {
-          "Icone": "Icones/LogoFlickr.svg",
-          "Nome": "Flickr",
-          "Url": "http://flickr.com/199851882@N08"
+          "name": "Flickr",
+          "url": "https://flickr.com/199851882@N08",
+          "icon": "Icones/LogoFlickr.svg",
+          "iconCharacter": "\uE015"
         }
       ]
     },
     {
-      "Categoria": "PROJETO › Mega Karaokê®",
-      "Links":[
+      "title": "Projeto: Mega Karaokê",
+      "description": "Conheça o projeto e acompanhe nas redes.",
+      "links": [
         {
-          "Nome": "Site oficial",
-          "Icone": "Icones/LogoMegaKaraoke.svg",
-          "Url": "https://megakaraokeoficial.web.app/"
+          "name": "Site oficial",
+          "url": "https://megakaraokeoficial.web.app/",
+          "icon": "Icones/LogoMegaKaraoke.svg",
+          "iconCharacter": "\uE00B",
+          "description": "MegaKaraokeOficial.web.app"
         },
         {
-          "Nome": "Youtube",
-          "Url": "https://www.youtube.com/@MegaKaraokeOficial",
-          "Icone": "Icones/LogoMKYouTube.svg"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/@MegaKaraokeOficial",
+          "iconCharacter": "\uE007",
+          "description": "@MegaKaraokeOficial"
         },
         {
-          "Nome": "Facebook",
-          "Icone": "Icones/LogoMKFacebook.svg",
-          "Url": "https://www.facebook.com/MegaKaraokeOficial"
+          "name": "Facebook",
+          "url": "https://www.facebook.com/MegaKaraokeOficial",
+          "icon": "Icones/LogoMKFacebook.svg",
+          "iconCharacter": "\uE014",
+          "description": "/MegaKaraokeOficial"
         },
         {
-          "Nome": "Instagram",
-          "Icone": "Icones/LogoMKInstagram.svg",
-          "Url": "https://www.instagram.com/MegaKaraokeOficial/"
+          "name": "Instagram",
+          "url": "https://www.instagram.com/MegaKaraokeOficial/",
+          "icon": "Icones/LogoMKInstagram.svg",
+          "iconCharacter": "\uE016",
+          "description": "@MegaKaraokeOficial"
         },
         {
-          "Nome": "LinkedIn",
-          "Icone": "Icones/LogoMKLinkedIn.svg",
-          "Url": "https://www.linkedin.com/company/megakaraokeoficial"
+          "name": "LinkedIn",
+          "url": "https://www.linkedin.com/company/megakaraokeoficial",
+          "icon": "Icones/LogoMKLinkedIn.svg",
+          "iconCharacter": "\uE00C",
+          "description": "/MegaKaraokeOficial"
         }
       ]
     },
     {
-      "Categoria": "Mega Música › Artistas",
-      "Links":[
+      "title": "Mini projetos",
+      "description": "Testando conceitos e conhecimentos em projetos simples.",
+      "links": [
         {
-          "Nome": "ONE, ZERO",
-          "Icone": "",
-          "Url": "/externa/Mega-Musica.html?artista=MK0001"
-        }
-      ]
-    },
-    {
-      "Categoria": "MINIPROJETOS",
-      "Links":[
-        {
-          "Nome": "Calenberta",
-          "Icone": "",
-          "Url": "/ProjetosPublicos/Calenberta/index.html"
+          "name": "Calenberta",
+          "url": "/ProjetosPublicos/Calenberta/index.html",
+          "description": "O calendário da descoberta"
         }
       ]
     }
-  ]
+  ],
+  "footer": {
+    "brand": "Meu Hub",
+    "copyright": "© {year} Meu Hub. Desenvolvido por Luan Carvalho.",
+    "disclaimer": "Algumas marcas e logos exibidos nesta página são de propriedade intelectual de terceiros."
+  }
 }

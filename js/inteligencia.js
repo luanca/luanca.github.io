@@ -1,77 +1,201 @@
 // Criado por Luan Carvalho
 
-function idade(nascimento) {
-  // Sintaxe da variável idade: "ano-mes-dia"
-  //var nascimento = "1999-05-10";
-  var idade = 0;
-  var vi1 = new Date();
-  var vi2 = vi1.getFullYear()
-  var vi3 = new Date(nascimento);
-  var vi4 = vi3.getFullYear();
-  idade = (vi2 - vi4) * 1;
-  var vi5 = vi1.getMonth();
-  var vi6 = vi3.getMonth();
-  var vi7 = vi1.getDate();
-  var vi8 = vi3.getDate();
-  if (vi5 < vi6) {
-    idade--;
-  } else if (vi5 == vi6) {
-    if (vi7 < vi8) {
-      idade--;
-    }
+const elements = {
+  description: document.getElementById("metaDescription"),
+  error: document.getElementById("loadError"),
+  footerBrand: document.getElementById("footerBrand"),
+  footerCopyright: document.getElementById("footerCopyright"),
+  footerDisclaimer: document.getElementById("footerDisclaimer"),
+  headline: document.getElementById("profileHeadline"),
+  linksSections: document.getElementById("linksSections"),
+  meta: document.getElementById("profileMeta"),
+  name: document.getElementById("profileName"),
+  photo: document.getElementById("profilePhoto"),
+  photoWrap: document.getElementById("profilePhotoWrap"),
+  bio: document.getElementById("profileBio"),
+  siteLabel: document.getElementById("siteLabel")
+};
+
+function addMetaItem(icon, text) {
+  if (!text) return;
+
+  const item = document.createElement("span");
+  item.className = "meta-item";
+
+  const symbol = document.createElement("span");
+  symbol.className = "meta-icon";
+  symbol.setAttribute("aria-hidden", "true");
+  symbol.textContent = icon;
+
+  const label = document.createElement("span");
+  label.textContent = text;
+
+  item.append(symbol, label);
+  elements.meta.appendChild(item);
+}
+
+function getAge(birthDate) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(birthDate || "");
+  if (!match) return "";
+
+  const [, yearText, monthText, dayText] = match;
+  const year = Number(yearText);
+  const month = Number(monthText);
+  const day = Number(dayText);
+  const date = new Date(year, month - 1, day);
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return "";
+
+  const now = new Date();
+  let age = now.getFullYear() - year;
+  if (now.getMonth() < month - 1 || (now.getMonth() === month - 1 && now.getDate() < day)) age--;
+  if (age < 0) return "";
+  return `${age} ${age === 1 ? "ano" : "anos"}`;
+}
+
+function createLinkCard(link) {
+  const card = document.createElement("a");
+  card.className = "link-card";
+  card.href = link.url;
+
+  if (/^https?:\/\//i.test(link.url)) {
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
   }
 
-  var vi9;
-  if (idade > 1) {
-    vi9 = "anos";
+  if (link.iconCharacter) {
+    const iconCharacter = document.createElement("span");
+    iconCharacter.className = "link-icon-character";
+    iconCharacter.setAttribute("aria-hidden", "true");
+    const glyph = document.createElement("span");
+    glyph.className = "link-icon-glyph";
+    glyph.textContent = link.iconCharacter;
+    iconCharacter.appendChild(glyph);
+    card.appendChild(iconCharacter);
+  } else if (link.icon) {
+    const icon = document.createElement("img");
+    icon.className = "link-icon";
+    icon.src = link.icon;
+    icon.alt = "";
+    icon.loading = "lazy";
+    card.appendChild(icon);
   } else {
-    vi9 = "ano";
+    const monogram = document.createElement("span");
+    monogram.className = "link-monogram";
+    monogram.setAttribute("aria-hidden", "true");
+    monogram.textContent = (link.name || "?").trim().charAt(0).toUpperCase();
+    card.appendChild(monogram);
   }
-  return idade + " " + vi9;
+
+  const copy = document.createElement("span");
+  copy.className = "link-copy";
+
+  const name = document.createElement("span");
+  name.className = "link-name";
+  name.textContent = link.name || link.url;
+  copy.appendChild(name);
+
+  if (link.description) {
+    const description = document.createElement("span");
+    description.className = "link-description";
+    description.textContent = link.description;
+    copy.appendChild(description);
+  }
+
+  const arrow = document.createElement("span");
+  arrow.className = "link-arrow";
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "↗";
+  card.append(copy, arrow);
+
+  return card;
 }
 
-function preencher() {
-  // função para preencher as informações na página
-  var vp1, vp2, vp4, vp5, vp6, vp8;
-  vp1 = new XMLHttpRequest();
-  vp1.onreadystatechange = function () {
-    if (this.readyState == 4 && this.status == 200) {
-      vp2 = JSON.parse(this.responseText);
-      document.getElementById("nomeCurto").innerText = vp2.NomeCurto;
-      document.title = document.title + ": " + vp2.NomeCurto;
-      //document.getElementById("nome").innerText = vp2.Nome;
-      document.getElementById("fotoPerfil").src = vp2.FotoPerfil;
-      document.getElementById("idade").innerHTML = idade(vp2.DataNascimento.ano + "-" + vp2.DataNascimento.mes + "-" + vp2.DataNascimento.dia) + " de idade";
-      document.getElementById("resideEm").innerText = vp2.ResideEm;
-      vp2.Links.forEach(vp7 => {
-        vp8 = document.createElement("h3");
-        vp8.innerText = vp7.Categoria;
-        vp8.setAttribute("class", "catLinks");
-        vp8.setAttribute("id", encodeURIComponent(vp7.Categoria));
-        document.getElementById("links").appendChild(vp8);
-        vp7.Links.forEach(vp3 => {
-          /*
-          vp4 = document.createElement("img");
-          vp4.setAttribute("src", vp3.Icone);
-          vp4.setAttribute("alt", "Ícone de " + vp3.Nome);
-          */
-          vp5 = document.createElement("span");
-          vp5.innerText = vp3.Nome;
-          vp6 = document.createElement("a");
-          vp6.setAttribute("href", vp3.Url);
-          vp6.style.backgroundImage = "url('" + vp3.Icone + "')";
-          vp6.setAttribute("target", "_blank");
-          vp6.setAttribute("class", "btnLink");
-          //if(vp3.Icone !== null){vp6.appendChild(vp4)};
-          if(vp3.Icone == null || vp3.Icone == ""){vp6.appendChild(vp5)};
-          //vp6.appendChild(vp5);
-          document.getElementById("links").appendChild(vp6);
-        });
-      });
+function renderSections(sections) {
+  sections.forEach((section, index) => {
+    const sectionElement = document.createElement("section");
+    sectionElement.className = "link-section";
+
+    const header = document.createElement("header");
+    header.className = "link-section-header";
+
+    const heading = document.createElement("h3");
+    heading.id = `link-section-${index}`;
+    heading.textContent = section.title;
+    sectionElement.setAttribute("aria-labelledby", heading.id);
+    header.appendChild(heading);
+
+    if (section.description) {
+      const description = document.createElement("p");
+      description.className = "link-section-description";
+      description.textContent = section.description;
+      header.appendChild(description);
     }
-  };
-  vp1.open("GET", "perfil.json", true);
-  vp1.send();
+
+    const links = document.createElement("div");
+    links.className = "link-list";
+    (section.links || []).forEach(link => links.appendChild(createLinkCard(link)));
+
+    sectionElement.append(header, links);
+    elements.linksSections.appendChild(sectionElement);
+  });
 }
 
-preencher();
+function applyTheme(theme) {
+  const root = document.documentElement;
+  const variables = {
+    background: "--color-bg",
+    surface: "--color-surface",
+    accent: "--color-accent"
+  };
+
+  Object.entries(variables).forEach(([key, variable]) => {
+    if (theme && theme[key]) root.style.setProperty(variable, theme[key]);
+  });
+}
+
+function renderProfile(profile) {
+  const { site = {}, profile: person = {}, sections = [], footer = {} } = profile;
+  const displayName = person.displayName || person.name || site.title || "Meu Hub";
+
+  document.documentElement.lang = site.language || "pt-BR";
+  document.title = site.title || displayName;
+  elements.description.content = site.description || "";
+  elements.siteLabel.textContent = site.label || "MEU HUB";
+  elements.name.textContent = displayName;
+  elements.headline.textContent = person.headline || "";
+  elements.bio.textContent = person.bio || "";
+  elements.headline.hidden = !person.headline;
+  elements.bio.hidden = !person.bio;
+  elements.photo.src = person.photo || "";
+  elements.photo.alt = person.photoAlt || `Foto de ${displayName}`;
+  elements.photoWrap.hidden = !person.photo;
+
+  if (person.location) addMetaItem("⌖", person.location);
+  if (person.showAge && person.birthDate) {
+    const age = getAge(person.birthDate);
+    if (age) addMetaItem("✳", age);
+  }
+  elements.meta.hidden = elements.meta.childElementCount === 0;
+
+  renderSections(sections);
+  applyTheme(site.theme);
+
+  elements.footerBrand.textContent = footer.brand || site.title || displayName;
+  elements.footerCopyright.textContent = (footer.copyright || "").replaceAll("{year}", new Date().getFullYear());
+  elements.footerDisclaimer.textContent = footer.disclaimer || "";
+}
+
+async function loadProfile() {
+  try {
+    const response = await fetch("perfil.json");
+    if (!response.ok) throw new Error(`Falha ao carregar perfil.json (HTTP ${response.status}).`);
+
+    renderProfile(await response.json());
+  } catch (error) {
+    console.error("Não foi possível carregar o perfil.", error);
+    elements.error.textContent = "Não foi possível carregar os dados do perfil. Tente recarregar a página.";
+    elements.error.hidden = false;
+  }
+}
+
+loadProfile();
