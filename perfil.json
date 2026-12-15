@@ -52,8 +52,14 @@
           "icon": "Icones/LogoPyPi.svg",
           "description": "Pacotes Python",
           "iconCharacter": "\uE00E"
+        },
+        {
+          "name": "PowerShell Gallery",
+          "url": "https://www.powershellgallery.com/profiles/LuanC",
+          "description": "Módulos e scripts PowerShell",
+          "iconCharacter": "\uE018"
         }
-      ]
+        ]
     },
     {
       "title": "Portfólios de fotos e criativos",
